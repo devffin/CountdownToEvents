@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Chrono – Événements à venir</title>
+<meta name="claude:search" content="Site en français qui répertorie plus de 100 événements de 2026 à 2061 (fêtes, jours fériés, sport, astronomie, société) avec un compte à rebours en direct. Les événements sont classés par année et filtrables par catégorie. Un clic sur un événement le choisit comme compte à rebours principal.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1c1b19;--mute:#6f6c64;--line:#e3e0d8;--acc:#d9480f;--hero:#1c1b19;--heroink:#f6f5f1;
+--c-fete:#d9480f;--c-sport:#1971c2;--c-astro:#7048e8;--c-societe:#2f9e44;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--card:#1e1d1b;--ink:#f0eee8;--mute:#9a968c;--line:#2e2c29;--acc:#ff8a4c;--hero:#242220;--heroink:#f0eee8;--c-fete:#ff8a4c;--c-sport:#5aa9f0;--c-astro:#a58bff;--c-societe:#5fd07a}}
+:root[data-theme="dark"]{--bg:#141413;--card:#1e1d1b;--ink:#f0eee8;--mute:#9a968c;--line:#2e2c29;--acc:#ff8a4c;--hero:#242220;--heroink:#f0eee8;--c-fete:#ff8a4c;--c-sport:#5aa9f0;--c-astro:#a58bff;--c-societe:#5fd07a}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f,system-ui,-apple-system,"Segoe UI",sans-serif)}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.hero{position:relative;background:var(--hero);color:var(--heroink);border-radius:20px;padding:28px 20px;text-align:center}
+.hero small{opacity:.7;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.hero h1{font:700 clamp(22px,5vw,34px)/1.2 var(--fh,Georgia,serif);margin:6px 0 2px}
+.hero .d{opacity:.7;font-size:14px}
+.cd{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.cd div{background:rgba(255,255,255,.08);border-radius:14px;min-width:70px;padding:10px 8px}
+.cd b{color:var(--acc);display:block;font:700 clamp(26px,7vw,40px)/1 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.cd span{font-size:11px;text-transform:uppercase;opacity:.7;letter-spacing:.06em}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;margin-top:8px}
+.row{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+button.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+button.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+h2{font:700 28px var(--fh,Georgia,serif);margin:26px 0 10px;display:flex;align-items:baseline;gap:10px}
+h2 em{font:400 14px system-ui;color:var(--mute)}
+.ev{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--k);border-radius:12px;padding:10px 14px;margin-bottom:8px;color:var(--ink);font:inherit;cursor:pointer}
+.ev:hover{border-color:var(--k)}
+.ev .dt{flex:none;width:58px;text-align:center;line-height:1.1}
+.ev .dt b{display:block;font-size:24px}.ev .dt span{font-size:12px;color:var(--mute);text-transform:uppercase}
+.ev .t{flex:1;min-width:0}.ev .t strong{display:block;font-weight:600}.ev .t small{color:var(--mute)}
+.ev .j{flex:none;font-size:13px;color:var(--k);font-weight:600;text-align:right}
+.ev.past{opacity:.5}.ev.past .j{color:var(--mute)}
+.ev.sel{outline:2px solid var(--acc)}
+.gear{position:absolute;top:12px;right:12px;border:0;background:rgba(255,255,255,.12);color:var(--heroink);border-radius:999px;width:38px;height:38px;font-size:18px;cursor:pointer}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:20}.ov.on{display:block}
+.pn{position:absolute;right:0;top:0;bottom:0;width:min(340px,100%);background:var(--card);padding:20px;padding-top:calc(20px + env(safe-area-inset-top,0px));overflow:auto}
+.pn h3{margin:0;font:700 22px var(--fh,Georgia,serif);display:flex;justify-content:space-between;align-items:center}
+.pn label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:20px 0 8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer}.sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+.compact .ev{padding:5px 12px;margin-bottom:5px}.compact .ev .dt b{font-size:19px}.compact h2{margin-top:16px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes sl{from{transform:translateX(100%)}to{transform:none}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes glow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes selp{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 30%,transparent)}}
+.hero{background-image:linear-gradient(120deg,var(--hero),color-mix(in srgb,var(--acc) 22%,var(--hero)),var(--hero));background-size:250% 250%;animation:glow 12s ease-in-out infinite}
+.cd b.tk{animation:pop .3s}
+.ev{animation:up .45s backwards;animation-delay:calc(var(--i,0)*35ms);transition:transform .2s,border-color .2s,box-shadow .2s}
+.ev:hover{transform:translateX(4px);box-shadow:0 4px 14px rgba(0,0,0,.12)}.ev:active{transform:scale(.98)}
+.ev.sel{animation:up .45s backwards,selp 2s .5s infinite}
+.still .ev:not(.sel){animation:none}.still .ev.sel{animation:selp 2s infinite}
+h2{animation:up .5s backwards}
+button.chip{transition:background .2s,color .2s,transform .15s}button.chip:active{transform:scale(.94)}
+.sw{transition:transform .15s,box-shadow .15s}.sw:hover{transform:scale(1.15)}
+.gear{transition:transform .4s}.gear:hover{transform:rotate(60deg)}
+.ov.on{animation:fi .2s}.ov.on .pn{animation:sl .28s cubic-bezier(.2,.8,.2,1)}
+body{transition:background .3s,color .3s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+footer{text-align:center;color:var(--mute);font-size:12px;margin:30px 0 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <section class="hero">
+  <button class="gear" id="gear" aria-label="Settings">⚙</button>
+  <small id="lbl">Prochain événement</small>
+  <h1 id="ht">…</h1><div class="d" id="hd"></div>
+  <div class="cd"><div><b id="n0">0</b><span>jours</span></div><div><b id="n1">0</b><span>heures</span></div><div><b id="n2">0</b><span>min</span></div><div><b id="n3">0</b><span>sec</span></div></div>
+ </section>
+ <div class="bar">
+  <div class="row" id="years"></div>
+  <div class="row" id="cats"></div>
+ </div>
+ <main id="list"></main>
+ <footer id="ft"></footer>
+ <div class="ov" id="ov"><div class="pn" role="dialog" aria-modal="true">
+  <h3><span id="sT"></span><button class="chip" id="sX" aria-label="Close">✕</button></h3>
+  <label id="sL1"></label><div class="seg" id="oLang"></div>
+  <label id="sL2"></label><div class="seg" id="oTheme"></div>
+  <label id="sL3"></label><div class="seg" id="oAcc"></div>
+  <label id="sL4"></label><div class="seg" id="oFont"></div>
+  <label id="sL5"></label><div class="seg" id="oDens"></div>
+ </div></div>
+</div>
+<script>
+var CATS={fete:["Fêtes & jours fériés","--c-fete"],sport:["Sport","--c-sport"],astro:["Astronomie","--c-astro"],societe:["Société & culture","--c-societe"]};
+// [date, titre, catégorie]
+var E=[
+["2026-12-14","Pic des Géminides (étoiles filantes)","astro"],["2026-12-21","Solstice d’hiver","astro"],["2026-12-24","Réveillon de Noël","fete"],["2026-12-25","Noël","fete"],["2026-12-31","Réveillon du Nouvel An","fete"],
+["2027-01-01","Jour de l’An","fete"],["2027-01-06","Épiphanie","fete"],["2027-02-06","Nouvel An chinois (année de la Chèvre)","societe"],["2027-02-14","Saint-Valentin","fete"],["2027-03-20","Équinoxe de printemps","astro"],["2027-03-28","Pâques","fete"],["2027-03-29","Lundi de Pâques","fete"],["2027-04-11","Élection présidentielle, 1er tour (prév.)","societe"],["2027-04-25","Élection présidentielle, 2nd tour (prév.)","societe"],["2027-05-01","Fête du Travail","fete"],["2027-05-06","Ascension","fete"],["2027-05-08","Victoire 1945","fete"],["2027-05-16","Pentecôte","fete"],["2027-06-21","Fête de la musique & solstice d’été","fete"],["2027-07-14","Fête nationale","fete"],["2027-08-02","Éclipse solaire totale (Espagne, Maghreb)","astro"],["2027-08-15","Assomption","fete"],["2027-09-23","Équinoxe d’automne","astro"],["2027-10-01","Coupe du monde de rugby (Australie)","sport"],["2027-10-31","Halloween","fete"],["2027-11-01","Toussaint","fete"],["2027-11-11","Armistice 1918","fete"],["2027-12-21","Solstice d’hiver","astro"],["2027-12-25","Noël","fete"],["2027-12-31","Réveillon du Nouvel An","fete"],
+["2028-01-01","Jour de l’An","fete"],["2028-01-26","Éclipse solaire annulaire","astro"],["2028-02-29","Jour bissextile","societe"],["2028-04-16","Pâques","fete"],["2028-05-01","Fête du Travail","fete"],["2028-05-25","Ascension","fete"],["2028-06-04","Pentecôte","fete"],["2028-06-09","Début de l’Euro de football (Royaume-Uni & Irlande)","sport"],["2028-06-20","Solstice d’été","astro"],["2028-07-14","Fête nationale","fete"],["2028-07-21","Ouverture des JO de Los Angeles","sport"],["2028-07-22","Éclipse solaire totale (Australie)","astro"],["2028-08-15","Paralympiques de Los Angeles","sport"],["2028-11-01","Toussaint","fete"],["2028-11-11","Armistice 1918","fete"],["2028-12-25","Noël","fete"],["2028-12-31","Réveillon du Nouvel An","fete"],
+["2029-01-01","Jour de l’An","fete"],["2029-04-01","Pâques","fete"],["2029-04-13","Survol de la Terre par l’astéroïde Apophis","astro"],["2029-05-01","Fête du Travail","fete"],["2029-05-10","Ascension","fete"],["2029-05-20","Pentecôte","fete"],["2029-06-21","Fête de la musique","fete"],["2029-07-14","Fête nationale","fete"],["2029-12-25","Noël","fete"],["2029-12-31","Réveillon du Nouvel An","fete"],
+["2030-01-01","Jour de l’An","fete"],["2030-02-01","Ouverture des JO d’hiver (Alpes françaises)","sport"],["2030-04-21","Pâques","fete"],["2030-05-01","Fête du Travail","fete"],["2030-05-30","Ascension","fete"],["2030-06-13","Coupe du monde de football (Espagne, Portugal, Maroc) (prév.)","sport"],["2030-07-14","Fête nationale","fete"],["2030-11-25","Éclipse solaire totale (Afrique australe, Australie)","astro"],["2030-12-25","Noël","fete"],["2030-12-31","Réveillon du Nouvel An","fete"],
+["2031-01-01","Jour de l’An","fete"],["2031-04-13","Pâques","fete"],["2031-07-14","Fête nationale","fete"],["2031-12-25","Noël","fete"],
+["2032-01-01","Jour de l’An","fete"],["2032-03-28","Pâques","fete"],["2032-07-14","Fête nationale","fete"],["2032-07-23","Ouverture des JO de Brisbane","sport"],["2032-12-25","Noël","fete"],
+["2033-01-01","Jour de l’An","fete"],["2033-04-17","Pâques","fete"],["2033-07-14","Fête nationale","fete"],["2033-12-25","Noël","fete"],
+["2034-01-01","Jour de l’An","fete"],["2034-04-09","Pâques","fete"],["2034-07-14","Fête nationale","fete"],["2034-12-25","Noël","fete"],
+["2035-01-01","Jour de l’An","fete"],["2035-03-25","Pâques","fete"],["2035-07-14","Fête nationale","fete"],["2035-09-02","Éclipse solaire totale (Chine, Japon)","astro"],["2035-12-25","Noël","fete"],
+["2036-01-01","Jour de l’An","fete"],["2036-04-13","Pâques","fete"],["2036-07-14","Fête nationale","fete"],["2036-12-25","Noël","fete"],
+["2038-01-19","Bug de l’an 2038 (limite de l’heure Unix 32 bits)","societe"],["2038-12-25","Noël","fete"],
+["2040-01-01","Nouvelle décennie : 2040","societe"],["2044-08-23","Éclipse solaire totale (Amérique du Nord)","astro"],["2050-01-01","Cap 2050 : objectif de neutralité carbone","societe"],["2061-07-28","Retour de la comète de Halley","astro"]
+];
+var $=function(i){return document.getElementById(i)};
+var S={lang:"fr",theme:"auto",acc:"#ff8a4c",font:"sans",dens:"comfort"};
+try{var sv=JSON.parse(localStorage.getItem("chrono")||"{}");for(var k in sv)if(k in S)S[k]=sv[k]}catch(x){}
+function save(){try{localStorage.setItem("chrono",JSON.stringify(S))}catch(x){}}
+var EN={"Pic des Géminides (étoiles filantes)":"Geminids meteor shower peak","Solstice d’hiver":"Winter solstice","Réveillon de Noël":"Christmas Eve","Noël":"Christmas Day","Réveillon du Nouvel An":"New Year’s Eve","Jour de l’An":"New Year’s Day","Épiphanie":"Epiphany","Nouvel An chinois (année de la Chèvre)":"Chinese New Year (Year of the Goat)","Saint-Valentin":"Valentine’s Day","Équinoxe de printemps":"Spring equinox","Pâques":"Easter","Lundi de Pâques":"Easter Monday","Élection présidentielle, 1er tour (prév.)":"French presidential election, 1st round (exp.)","Élection présidentielle, 2nd tour (prév.)":"French presidential election, 2nd round (exp.)","Fête du Travail":"Labour Day","Ascension":"Ascension Day","Victoire 1945":"Victory in Europe Day","Pentecôte":"Whit Sunday","Fête de la musique & solstice d’été":"Music Day & summer solstice","Fête nationale":"Bastille Day","Éclipse solaire totale (Espagne, Maghreb)":"Total solar eclipse (Spain, North Africa)","Assomption":"Assumption Day","Équinoxe d’automne":"Autumn equinox","Coupe du monde de rugby (Australie)":"Rugby World Cup (Australia)","Halloween":"Halloween","Toussaint":"All Saints’ Day","Armistice 1918":"Armistice Day","Éclipse solaire annulaire":"Annular solar eclipse","Jour bissextile":"Leap day","Début de l’Euro de football (Royaume-Uni & Irlande)":"Start of the UEFA Euro (UK & Ireland)","Solstice d’été":"Summer solstice","Ouverture des JO de Los Angeles":"Los Angeles Olympics opening","Éclipse solaire totale (Australie)":"Total solar eclipse (Australia)","Paralympiques de Los Angeles":"Los Angeles Paralympics","Survol de la Terre par l’astéroïde Apophis":"Asteroid Apophis flies past Earth","Fête de la musique":"Music Day","Ouverture des JO d’hiver (Alpes françaises)":"Winter Olympics opening (French Alps)","Coupe du monde de football (Espagne, Portugal, Maroc) (prév.)":"FIFA World Cup (Spain, Portugal, Morocco) (exp.)","Éclipse solaire totale (Afrique australe, Australie)":"Total solar eclipse (Southern Africa, Australia)","Ouverture des JO de Brisbane":"Brisbane Olympics opening","Éclipse solaire totale (Chine, Japon)":"Total solar eclipse (China, Japan)","Bug de l’an 2038 (limite de l’heure Unix 32 bits)":"Year 2038 problem (32-bit Unix time limit)","Nouvelle décennie : 2040":"New decade: 2040","Éclipse solaire totale (Amérique du Nord)":"Total solar eclipse (North America)","Cap 2050 : objectif de neutralité carbone":"2050 net-zero carbon target","Retour de la comète de Halley":"Halley’s Comet returns"};
+var I={fr:{doc:"Chrono – Événements à venir",nextL:"Prochain événement",chosen:"Compte à rebours choisi",u:["jours","heures","min","sec"],allY:"Toutes les années",allC:"Toutes catégories",cat:{fete:"Fêtes & jours fériés",sport:"Sport",astro:"Astronomie",societe:"Société & culture"},ev1:"événement",evs:"événements",past:"passé",today:"aujourd’hui",tom:"demain",none:"Aucun événement.",noneNext:"Aucun événement à venir",foot:"Dates indiquées « prév. » : prévisionnelles, susceptibles d’évoluer. Heure locale de votre appareil.",set:"Paramètres",l:["Langue","Thème","Couleur d’accent","Police","Densité"],th:{auto:"Auto",light:"Clair",dark:"Sombre"},fo:{sans:"Sans",serif:"Serif",mono:"Mono"},de:{comfort:"Confort",compact:"Compact"}},
+en:{doc:"Chrono – Upcoming events",nextL:"Next event",chosen:"Selected countdown",u:["days","hours","min","sec"],allY:"All years",allC:"All categories",cat:{fete:"Holidays & celebrations",sport:"Sports",astro:"Astronomy",societe:"Society & culture"},ev1:"event",evs:"events",past:"past",today:"today",tom:"tomorrow",none:"No events.",noneNext:"No upcoming events",foot:"Dates marked “exp.” are expected and may change. Times use your device’s local time.",set:"Settings",l:["Language","Theme","Accent colour","Font","Density"],th:{auto:"Auto",light:"Light",dark:"Dark"},fo:{sans:"Sans",serif:"Serif",mono:"Mono"},de:{comfort:"Comfortable",compact:"Compact"}}};
+function T(){return I[S.lang]}
+function fmt(d,o){return new Intl.DateTimeFormat(S.lang=="fr"?"fr-FR":"en-GB",o).format(d)}
+function title(e){return S.lang=="en"&&EN[e.t]?EN[e.t]:e.t}
+var AC=["#ff8a4c","#5aa9f0","#a58bff","#5fd07a","#f06595"];
+var FONTS={sans:['system-ui,-apple-system,"Segoe UI",sans-serif','Georgia,serif'],serif:['Georgia,serif','Georgia,serif'],mono:['ui-monospace,Menlo,monospace','ui-monospace,Menlo,monospace']};
+function applySet(){
+ var r=document.documentElement,t=T();r.lang=S.lang;
+ if(S.theme=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",S.theme);
+ r.style.setProperty("--acc",S.acc);r.style.setProperty("--f",FONTS[S.font][0]);r.style.setProperty("--fh",FONTS[S.font][1]);
+ document.body.classList.toggle("compact",S.dens=="compact");
+ document.title=t.doc;$("ft").textContent=t.foot;$("sT").textContent=t.set;
+ [].forEach.call(document.querySelectorAll(".cd span"),function(s,i){s.textContent=t.u[i]});
+ t.l.forEach(function(x,i){$("sL"+(i+1)).textContent=x});
+ function o(id,items,key){chips($(id),items,S[key],function(v){S[key]=v;save();applySet();draw()})}
+ o("oLang",[["fr","Français"],["en","English"]],"lang");
+ o("oTheme",Object.keys(t.th).map(function(k){return[k,t.th[k]]}),"theme");
+ o("oFont",Object.keys(t.fo).map(function(k){return[k,t.fo[k]]}),"font");
+ o("oDens",Object.keys(t.de).map(function(k){return[k,t.de[k]]}),"dens");
+ var A=$("oAcc");A.innerHTML="";AC.forEach(function(c){var b=document.createElement("button");b.className="sw";b.style.background=c;b.setAttribute("aria-label",c);b.setAttribute("aria-pressed",c==S.acc);b.onclick=function(){S.acc=c;save();applySet()};A.appendChild(b)});
+}
+var evs=E.map(function(e,i){var p=e[0].split("-");return{id:i,d:new Date(+p[0],+p[1]-1,+p[2]),t:e[1],c:e[2]}});
+var year="Tous",cat="Tous",pinned=null;
+function next(){var n=Date.now();return evs.find(function(e){return e.d>n})}
+function days(e){return Math.ceil((e.d-new Date(new Date().setHours(0,0,0,0)))/864e5)}
+function chips(el,items,cur,cb){el.innerHTML="";items.forEach(function(it){var b=document.createElement("button");b.className="chip";b.setAttribute("aria-pressed",it[0]==cur);
+ b.innerHTML=(it[2]?'<span class="dot" style="background:var('+it[2]+')"></span>':"")+it[1];b.onclick=function(){cb(it[0])};el.appendChild(b)})}
+function menus(){
+ var ys=["Tous"].concat(evs.map(function(e){return e.d.getFullYear()}).filter(function(v,i,a){return a.indexOf(v)==i}));
+ chips($("years"),ys.map(function(y){return[y,y=="Tous"?T().allY:y]}),year,function(v){year=v;draw()});
+ var c=[["Tous",T().allC]].concat(Object.keys(CATS).map(function(k){return[k,T().cat[k],CATS[k][1]]}));
+ chips($("cats"),c,cat,function(v){cat=v;draw()});
+}
+function draw(){
+ menus();var L=$("list");L.innerHTML="";L.className=still?"still":"";still=false;var cur=null,sec=null,n=0;
+ var sel=pinned!==null?evs[pinned]:next();
+ evs.forEach(function(e){
+  if(year!="Tous"&&e.d.getFullYear()!=year)return;if(cat!="Tous"&&e.c!=cat)return;
+  var y=e.d.getFullYear();
+  if(y!==cur){cur=y;var h=document.createElement("h2");h.id="y"+y;h.innerHTML=y+" <em></em>";L.appendChild(h);sec=h.querySelector("em");n=0}
+  n++;sec.textContent=n+" "+(n>1?T().evs:T().ev1);
+  var b=document.createElement("button");var past=e.d<Date.now();var j=days(e);
+  b.className="ev"+(past?" past":"")+(sel&&sel.id==e.id?" sel":"");b.style.setProperty("--k","var("+CATS[e.c][1]+")");b.style.setProperty("--i",Math.min(n,14));
+  b.innerHTML='<div class="dt"><b>'+e.d.getDate()+'</b><span>'+fmt(e.d,{month:"short"})+'</span></div><div class="t"><strong></strong><small>'+fmt(e.d,{weekday:"long"})+" · "+T().cat[e.c]+'</small></div><div class="j">'+(past?T().past:j==0?T().today:j==1?T().tom:"J-"+j)+'</div>';
+  b.querySelector("strong").textContent=title(e);
+  b.onclick=function(){if(e.d<Date.now())return;pinned=e.id;still=true;draw();scrollTo({top:0,behavior:"smooth"})};
+  L.appendChild(b);
+ });
+ if(!L.children.length)L.innerHTML='<p style="text-align:center;color:var(--mute)">'+T().none+'</p>';
+ tick();
+}
+var still=false;
+function setN(id,v){var el=$(id);if(el.textContent!=v){el.textContent=v;el.classList.remove("tk");void el.offsetWidth;el.classList.add("tk")}}
+function tick(){
+ var e=pinned!==null?evs[pinned]:next();if(!e){$("ht").textContent=T().noneNext;return}
+ var ms=Math.max(0,e.d-Date.now()),s=Math.floor(ms/1000);
+ $("lbl").textContent=pinned!==null?T().chosen:T().nextL;
+ var h=$("ht"),nt=title(e);if(h.textContent!=nt){h.textContent=nt;h.style.animation="none";void h.offsetWidth;h.style.animation="up .5s backwards"}$("hd").textContent=fmt(e.d,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ setN("n0",Math.floor(s/86400));setN("n1",String(Math.floor(s%86400/3600)).padStart(2,"0"));
+ setN("n2",String(Math.floor(s%3600/60)).padStart(2,"0"));setN("n3",String(s%60).padStart(2,"0"));
+ if(ms==0&&pinned!==null){pinned=null;draw()}
+}
+$("gear").onclick=function(){$("ov").classList.add("on")};
+function closeP(){$("ov").classList.remove("on")}
+$("sX").onclick=closeP;$("ov").onclick=function(e){if(e.target==this)closeP()};
+document.addEventListener("keydown",function(e){if(e.key=="Escape")closeP()});
+applySet();draw();setInterval(tick,1000);
+</script>
+</body>
+</html>
